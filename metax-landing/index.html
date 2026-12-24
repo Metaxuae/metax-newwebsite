@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Business and personal accounts in GBP, EUR, USD and AED. Open an online business account in 24 hours with Metax Payments."
+    />
+    <link rel="icon" href="/favicon.png" type="image/png" />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta name="theme-color" content="#542a74" />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <meta name="format-detection" content="telephone=no" />
+    <link rel="preload" href="/fonts/inter-400.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/inter-600.woff2" as="font" type="font/woff2" crossorigin />
+    <title>Metax Payments | Business &amp; Personal Accounts in GBP, EUR, USD and AED</title>
+    <!-- Prerendered page content is for crawlers and no-JS visitors; with JS the app renders it instead. -->
+    <script>document.documentElement.classList.add('js')</script>
+    <link rel="stylesheet" href="/loader.css" />
+    <link rel="preload" href="/metax-mark.svg" as="image" />
+    <!-- Google Analytics 4: property G-LXGCL0FGHV is served through the Google tag GT-MR25SMZP (loading the
+         G- ID directly sends nothing). Page changes inside the app use history.pushState, which GA4's enhanced
+         measurement ("page changes based on browser history events") records as page views. -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=GT-MR25SMZP"></script>
+    <script>
+      window.dataLayer = window.dataLayer || []
+      function gtag() { dataLayer.push(arguments) }
+      gtag('js', new Date())
+      gtag('config', 'GT-MR25SMZP')
+    </script>
+  </head>
+  <body>
+    <!-- Loading overlay (styles: /loader.css). Hidden without JS; app.js fades it out once the app has rendered. -->
+    <div id="mx-loader" role="status" aria-live="polite">
+      <div class="mx-loader__inner">
+        <div class="mx-loader__stage">
+          <span class="mx-loader__glow"></span>
+          <span class="mx-loader__track"></span>
+          <span class="mx-loader__ring"></span>
+          <span class="mx-loader__orbit"><i></i><i></i><i></i><i></i></span>
+          <span class="mx-loader__tile"><img src="/metax-mark.svg" alt="" width="46" height="46" /></span>
+        </div>
+        <div class="mx-loader__bar"><i></i></div>
+        <p class="mx-loader__caption">Loading Metax</p>
+      </div>
+    </div>
+    <div id="app"></div>
+    <script type="module" src="/resources/js/app.js"></script>
+  </body>
+</html>
+

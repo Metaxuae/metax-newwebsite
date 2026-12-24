@@ -1,0 +1,240 @@
+/*
+ * Metax design tokens.
+ * Layout, type scale and motion follow the original Framer template exactly;
+ * colours are the template's tokens mapped onto the Metax logo palette
+ * (#542a74 dark purple, #7e489b light purple, near-black ink).
+ * Breakpoints (same as the template): desktop >= 1200px, tablet 810-1199px, phone <= 809px.
+ */
+
+@font-face { font-family: 'Inter'; src: url('/fonts/inter-400.woff2') format('woff2'); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Inter'; src: url('/fonts/inter-500.woff2') format('woff2'); font-weight: 500; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Inter'; src: url('/fonts/inter-600.woff2') format('woff2'); font-weight: 600; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Inter'; src: url('/fonts/inter-700.woff2') format('woff2'); font-weight: 700; font-style: normal; font-display: swap; }
+@font-face { font-family: 'IBM Plex Mono'; src: url('/fonts/ibm-plex-mono-400.woff2') format('woff2'); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: 'IBM Plex Mono'; src: url('/fonts/ibm-plex-mono-600.woff2') format('woff2'); font-weight: 600; font-style: normal; font-display: swap; }
+
+:root {
+  /* text */
+  --mx-ink: #141217;            /* template #14130f  headings, primary text */
+  --mx-body: #514a55;           /* template #55534a  body copy */
+  --mx-muted: #716a75;          /* template #75726a  secondary text */
+  /* lines */
+  --mx-line: #150f1817;         /* template #18160f17 hairlines */
+  --mx-line-strong: #150f1829;  /* template #18160f29 borders */
+  /* surfaces */
+  --mx-paper: #f4f1f6;          /* template #f6f4ee  page background */
+  --mx-offwhite: #f8f6f9;       /* template #f8f7f2 */
+  --mx-surface: #ebe7ee;        /* template #ece9df  chips, tracks */
+  --mx-surface-2: #ebe3ef;      /* template #efece3 */
+  --mx-white: #ffffff;
+  /* brand */
+  --mx-brand: #542a74;          /* template #0d6b47  primary buttons, accents (logo dark purple) */
+  --mx-brand-hover: #43215d;    /* template #0a4f34 */
+  --mx-brand-mid: #4a2466;      /* template #0a573a */
+  --mx-brand-light: #7e489b;    /* logo light purple */
+  --mx-brand-soft: #8a5bb0;     /* template #4fa27c */
+  --mx-brand-pale: #c9b3dc;     /* template #a9d3bf */
+  --mx-brand-tint: #f1eaf6;     /* template #eaf3ec */
+  --mx-brand-tint-2: #ebe0f3;   /* template #dcefe4 */
+  --mx-brand-a07: #542a7417;    /* template #0d6b4717 */
+  --mx-brand-a11: #542a741c;    /* template #0d6b471c */
+  --mx-brand-a30: #542a744d;    /* template #0d6b474d */
+  --mx-dark: #21102f;           /* template #0b2a1e  dark sections */
+  --mx-dark-2: #341a4a;         /* template #12402d */
+  --mx-accent: #d9c4f2;         /* template #c9f27a  highlight marker / accent on dark */
+  /* status (kept from template, they carry meaning) */
+  --mx-amber: #a3610a;
+  --mx-amber-a12: #a3610a1f;
+  --mx-amber-soft: #f4e3c5;
+  --mx-brown: #7a4a06;
+  --mx-gold: #d79a3b;
+  --mx-red: #c23b2e;
+  --mx-red-soft: #f4d9d4;
+  --mx-red-deep: #8a2c20;
+  --mx-blue: #2f3a87;
+  --mx-blue-soft: #e1e3f6;
+  --mx-shadow-tint: #34280a24;
+
+  /* type */
+  --mx-font: 'Inter', 'Inter Placeholder', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --mx-mono: 'IBM Plex Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace;
+
+  /* layout */
+  --mx-container: 1200px;
+  --mx-gutter: 40px;            /* template: 1200px max content, 40px min side gutter */
+
+  /* motion (template values) */
+  --mx-ease: cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+@media (max-width: 1199.98px) { :root { --mx-gutter: 32px; } }
+@media (max-width: 809.98px)  { :root { --mx-gutter: 20px; } }
+
+/* Prerendered snapshot (scripts/prerender.mjs) stays hidden when JS runs; the app replaces it on mount. */
+.js #app[data-prerendered] { visibility: hidden; }
+
+/* Page background everywhere (also behind the header gap and in overscroll areas) */
+html, body { background: var(--mx-paper); }
+
+.site-shell {
+  /* flow-root keeps the header's top margin inside the shell instead of collapsing through it,
+     which used to leave a white strip above the nav */
+  display: flow-root;
+  font-family: var(--mx-font);
+  color: var(--mx-ink);
+  background: var(--mx-paper);
+  font-optical-sizing: none;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  width: 100%;
+  overflow-x: clip;
+}
+
+/* Base rules every page was built against (carried over from the removed legacy stylesheet) */
+.site-shell *, .site-shell *::before, .site-shell *::after { box-sizing: border-box; }
+.site-shell button, .site-shell input, .site-shell select, .site-shell textarea { font-family: inherit; }
+.site-shell a, .site-shell button { -webkit-tap-highlight-color: transparent; }
+.site-shell a { color: inherit; text-decoration: none; }
+.site-shell button { color: inherit; }
+html { scroll-padding-top: 92px; }
+@media (max-width: 809.98px) { html { scroll-padding-top: 74px; } }
+
+/* Inter stylistic features the template's text styles use (they change glyph widths slightly) */
+.mx-home, .mx-h1, .mx-h2, .mx-h3, .mx-lead, .mx-statement, .mx-cta-title {
+  font-feature-settings: 'blwf' on, 'cv03' on, 'cv04' on, 'cv09' on, 'cv11' on;
+}
+
+/* ---------- shared type styles (match template text styles) ---------- */
+.mx-eyebrow {
+  margin: 0;
+  font-family: var(--mx-mono);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.4;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--mx-muted);
+}
+
+.mx-h1 {
+  margin: 0;
+  font-family: var(--mx-font);
+  font-size: 84px;
+  font-weight: 600;
+  line-height: 0.98;
+  letter-spacing: -0.05em;
+  color: var(--mx-ink);
+}
+
+.mx-h2 {
+  margin: 0;
+  font-family: var(--mx-font);
+  font-size: 48px;
+  font-weight: 600;
+  line-height: 1.06;
+  letter-spacing: -0.04em;
+  color: var(--mx-ink);
+}
+
+.mx-h3 {
+  margin: 0;
+  font-size: 22px;
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: -0.03em;
+  color: var(--mx-ink);
+}
+
+.mx-lead {
+  margin: 0;
+  font-size: 19px;
+  font-weight: 400;
+  line-height: 1.5;
+  letter-spacing: -0.02em;
+  color: var(--mx-body);
+}
+
+.mx-statement {
+  margin: 0;
+  font-size: 52px;
+  font-weight: 500;
+  line-height: 1.08;
+  letter-spacing: -0.035em;
+  color: var(--mx-ink);
+}
+
+.mx-cta-title {
+  margin: 0;
+  font-size: 60px;
+  font-weight: 600;
+  line-height: 1.02;
+  letter-spacing: -0.045em;
+}
+
+@media (max-width: 1199.98px) {
+  .mx-h1 { font-size: 68px; }
+  .mx-h2 { font-size: 40px; }
+  .mx-h3 { font-size: 21px; }
+  .mx-lead { font-size: 18px; }
+  .mx-statement { font-size: 40px; }
+  .mx-cta-title { font-size: 52px; }
+}
+
+@media (max-width: 809.98px) {
+  .mx-h1 { font-size: 44px; }
+  .mx-h2 { font-size: 32px; }
+  .mx-h3 { font-size: 20px; }
+  .mx-lead { font-size: 17px; }
+  .mx-statement { font-size: 28px; }
+  .mx-cta-title { font-size: 38px; }
+}
+
+/* ---------- layout ---------- */
+.mx-container {
+  width: 100%;
+  max-width: calc(var(--mx-container) + var(--mx-gutter) * 2);
+  margin: 0 auto;
+  padding-left: var(--mx-gutter);
+  padding-right: var(--mx-gutter);
+  box-sizing: border-box;
+}
+
+/* ---------- buttons (template: 48px pill, 15px/500) ---------- */
+.mx-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  height: 48px;
+  padding: 0 6px 0 24px;
+  border: 0;
+  border-radius: 999px;
+  font-family: var(--mx-font);
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: -0.01em;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 0.2s var(--mx-ease), transform 0.2s var(--mx-ease), box-shadow 0.2s var(--mx-ease);
+}
+/* .site-shell prefix: the legacy `.site-shell a { color: inherit }` rule would otherwise win on <a> buttons */
+.site-shell .mx-btn--primary { background: var(--mx-brand); color: var(--mx-white); }
+.site-shell .mx-btn--primary:hover { background: var(--mx-brand-hover); }
+.site-shell .mx-btn--secondary { padding: 0 24px 0 20px; background: var(--mx-white); color: var(--mx-ink); box-shadow: 0 1px 2px 0 var(--mx-shadow-tint); }
+.site-shell .mx-btn--secondary:hover { background: var(--mx-offwhite); }
+.mx-btn__icon {
+  display: inline-grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.18);
+  transition: transform 0.24s var(--mx-ease);
+}
+.mx-btn:hover .mx-btn__icon { transform: translateX(2px); }
+
+@media (prefers-reduced-motion: reduce) {
+  .site-shell *, .site-shell *::before, .site-shell *::after { animation-duration: 0.001ms !important; transition-duration: 0.001ms !important; }
+}

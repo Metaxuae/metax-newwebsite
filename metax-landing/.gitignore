@@ -1,0 +1,11 @@
+node_modules/
+dist/
+.env
+.env.*
+!.env.example
+npm-debug.log*
+
+
+# Production .htaccess holds the Brevo and reCAPTCHA keys: keep it out of git.
+# htaccess.example (same file, keys replaced by placeholders) is the template: copy it to public/.htaccess.
+public/.htaccess

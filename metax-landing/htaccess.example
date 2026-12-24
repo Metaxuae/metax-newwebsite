@@ -1,0 +1,94 @@
+# Production .htaccess for metaxpayments.com (static Vue build, prerendered .html pages).
+#
+# This folder is also the parent of other websites' folders (addon domains). Apache applies this
+# file to those folders too, so every rule for the main site is limited to the metaxpayments.com host,
+# and the other sites' folders are not reachable through metaxpayments.com/<folder>.
+
+# ---- shared settings (kept from the existing production config; safe for every site below) ----
+<IfModule mod_negotiation.c>
+  Options -MultiViews -Indexes
+</IfModule>
+<IfModule mod_php.c>
+  php_value max_input_vars 3000
+</IfModule>
+<IfModule mod_php7.c>
+  php_value max_input_vars 3000
+</IfModule>
+# Contact form (api/contact.php): Brevo key for sending, Google reCAPTCHA v2 secret for the captcha.
+SetEnv RECAPTCHA_SECRET_KEY REPLACE_WITH_RECAPTCHA_SECRET_KEY
+SetEnv BREVO_API_KEY REPLACE_WITH_BREVO_API_KEY
+
+# ---- main site only (metaxpayments.com / www.metaxpayments.com) ----
+<If "%{HTTP_HOST} =~ /^(www\.)?metaxpayments\.com$/i">
+  # /journal is a page (journal.html) as well as a folder of articles: don't append a slash to folders.
+  DirectorySlash Off
+  ErrorDocument 404 /404.html
+
+  <IfModule mod_expires.c>
+    ExpiresActive On
+    ExpiresByType text/html "access plus 0 seconds"
+    ExpiresByType application/xml "access plus 1 day"
+    ExpiresByType text/css "access plus 1 year"
+    ExpiresByType application/javascript "access plus 1 year"
+    ExpiresByType font/woff2 "access plus 1 year"
+    ExpiresByType image/jpeg "access plus 1 month"
+    ExpiresByType image/png "access plus 1 month"
+    ExpiresByType image/webp "access plus 1 month"
+    ExpiresByType image/svg+xml "access plus 1 month"
+    ExpiresByType image/x-icon "access plus 1 month"
+  </IfModule>
+  <IfModule mod_deflate.c>
+    AddOutputFilterByType DEFLATE text/html text/css text/javascript application/javascript image/svg+xml application/xml text/plain
+  </IfModule>
+  <IfModule mod_headers.c>
+    Header always set X-Content-Type-Options "nosniff"
+    Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  </IfModule>
+</If>
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteBase /
+
+  # Handle Authorization header (kept from the existing config)
+  RewriteCond %{HTTP:Authorization} .
+  RewriteRule .* - [E=HTTP_AUTHORIZATION:%{HTTP:Authorization}]
+
+  # Requests for any other domain (addon sites in sub-folders): leave them alone.
+  RewriteCond %{HTTP_HOST} !^(www\.)?metaxpayments\.com$ [NC]
+  RewriteRule ^ - [L]
+
+  # Force HTTPS and the bare domain: http://, http://www. and https://www. -> https://metaxpayments.com
+  RewriteCond %{HTTPS} off [OR]
+  RewriteCond %{HTTP_HOST} ^www\. [NC]
+  RewriteCond %{HTTP:X-Forwarded-Proto} !https [OR]
+  RewriteCond %{HTTP_HOST} ^www\. [NC]
+  RewriteRule ^ https://metaxpayments.com%{REQUEST_URI} [L,R=301]
+
+  # Other websites' folders are not part of this site: metaxpayments.com/<other-folder>/... -> 404.
+  # Allowed folders: this site's own (api = contact form endpoint), plus .well-known (SSL certificate checks).
+  RewriteCond %{REQUEST_URI} ^/([^/]+)
+  RewriteCond %1 !^(api|assets|fonts|journal|logos|menu|partners|\.well-known)$
+  RewriteCond %{DOCUMENT_ROOT}/%1 -d
+  RewriteRule ^ - [R=404,L]
+
+  # One URL per page: /index.html -> /, /pricing.html -> /pricing, /pricing/ -> /pricing
+  RewriteCond %{THE_REQUEST} \s/+index\.html[\s?] [NC]
+  RewriteRule ^ / [L,R=301]
+  RewriteCond %{THE_REQUEST} \s/+(.+?)\.html[\s?] [NC]
+  RewriteCond %1 !^404$
+  RewriteRule ^ /%1 [L,R=301]
+  RewriteRule ^(.+)/$ /$1 [L,R=301]
+
+  # Clean URLs: /pricing -> pricing.html, /journal/<slug> -> journal/<slug>.html (prerendered pages)
+  RewriteCond %{REQUEST_FILENAME}.html -f
+  RewriteRule ^(.+)$ $1.html [L]
+
+  # Real files (assets, images, fonts, sitemap.xml, robots.txt) as they are
+  RewriteCond %{REQUEST_FILENAME} -f
+  RewriteRule ^ - [L]
+
+  # Anything else does not exist: real 404 status with the site's 404 page
+  RewriteCond %{REQUEST_URI} !^/$
+  RewriteRule ^ - [R=404,L]
+</IfModule>
