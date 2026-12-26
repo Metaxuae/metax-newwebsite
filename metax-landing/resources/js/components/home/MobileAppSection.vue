@@ -32,7 +32,6 @@ onMounted(() => initAppDemo(root.value))
       </div>
       <div class="mx-getapp__stage">
         <img class="mx-getapp__x" src="/metax-mark.svg" alt="" loading="lazy">
-        <p class="mx-getapp__tag">Interactive demo <span>Sample data</span></p>
         <div class="mx-getapp__qr">
           <p>Scan with your phone to get the app</p>
           <svg data-qr="ios" :viewBox="`-1 -1 ${APP_QR.ios.size} ${APP_QR.ios.size}`" role="img" aria-label="QR code for the App Store" shape-rendering="crispEdges"><path fill="#141217" :d="APP_QR.ios.path" /></svg>
@@ -76,8 +75,6 @@ onMounted(() => initAppDemo(root.value))
 .mx-getapp :focus-visible{outline:2px solid var(--c-brand);outline-offset:3px;border-radius:8px}
 .mx-getapp__stage{position:relative;overflow:hidden;border-radius:26px;background:radial-gradient(80% 60% at 85% 10%,#ffffff8c 0%,#fff0 60%),linear-gradient(160deg,#e8ddef 0%,#ebdcf3 60%,#ecdff3 100%);box-shadow:inset 0 0 0 1px #542a744d;height:688px;display:flex;justify-content:flex-end;align-items:center;padding:0 48px}
 .mx-getapp__x{position:absolute;left:-150px;top:-70px;width:560px;height:560px;opacity:.07;pointer-events:none}
-.mx-getapp__tag{position:absolute;left:32px;top:32px;font:500 12px/1.6 var(--c-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--c-body)}
-.mx-getapp__tag span{display:block;color:var(--c-muted)}
 .mx-getapp__qr{position:absolute;left:32px;bottom:32px;width:196px;padding:16px;border-radius:18px;background:#fff}
 .mx-getapp__qr p{font-size:14px;line-height:1.35;font-weight:600;letter-spacing:-.01em;margin-bottom:12px}
 .mx-getapp__qr svg{display:block;width:100%;height:auto}
@@ -187,7 +184,7 @@ onMounted(() => initAppDemo(root.value))
 .mx-getapp .mx-getapp__nav button:hover{background:#7b52e00f}
 @media (max-width:1199.98px){.mx-getapp{padding:0 32px 104px}.mx-getapp__in{grid-template-columns:minmax(0,1fr);gap:40px}.mx-getapp__stage{width:100%;max-width:620px}}
 @media (max-width:809.98px){.mx-getapp{padding:0 20px 72px}.mx-getapp__in{gap:0}
-.mx-getapp__qr{display:none}.mx-getapp__stage{justify-content:center;padding:0}.mx-getapp__tag{top:14px;left:0;right:0;text-align:center}.mx-getapp__tag span{display:inline}.mx-getapp__tag span::before{content:"· "}.mx-getapp__phone{margin-top:20px}
+.mx-getapp__qr{display:none}.mx-getapp__stage{justify-content:center;padding:0}
 .mx-getapp__tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:0;padding:4px;border:0;border-radius:999px;background:var(--mx-brand-tint-2,#ebe0f3)}
 .mx-getapp .mx-getapp__tab{padding:12px 0;border:0;border-radius:999px;text-align:center}
 .mx-getapp__tab::before,.mx-getapp__long{display:none}.mx-getapp__short{display:inline}
