@@ -14,6 +14,7 @@ import SplitWords from '@/motion/SplitWords.vue'
 import OnboardingTracker from './OnboardingTracker.vue'
 import PhoneFeed from './PhoneFeed.vue'
 import GlobalOffers from './GlobalOffers.vue'
+import StoreButtons from './StoreButtons.vue'
 import { navigate } from '@/pages/LandingPages/nav'
 import { PORTAL_REGISTER } from '@/config/links'
 import { prefersReducedMotion, scroll } from '@/motion/index.js'
@@ -48,6 +49,7 @@ const cards = [
       '100% digital sign-up, on iOS, Android and web',
     ],
     cta: { label: 'Open a personal account', href: PORTAL_REGISTER },
+    stores: true,
     photo: '/founder-spend-photo.webp',
     alt: 'Two founders working together on a laptop in a cafe',
   },
@@ -191,6 +193,7 @@ onBeforeUnmount(() => statsIo?.disconnect())
               </a>
               <a v-if="card.talk" class="mx-td__btn mx-td__btn--ghost" :href="card.talk.href" @click.prevent="navigate(card.talk.href)">{{ card.talk.label }}</a>
             </div>
+            <StoreButtons v-if="card.stores" light />
             <p v-if="card.footnote" class="mx-td__foot">{{ card.footnote }}</p>
           </div>
           <div :ref="(el) => (frameEls[i] = el)" class="mx-td__frame" :class="{ 'mx-td__frame--plain': !card.photo }">

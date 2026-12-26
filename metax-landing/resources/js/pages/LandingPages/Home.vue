@@ -4,6 +4,7 @@ import LogosSection from '@/components/home/LogosSection.vue'
 import PhotoBandSection from '@/components/home/PhotoBandSection.vue'
 import StatementSection from '@/components/home/StatementSection.vue'
 import HowItWorksSection from '@/components/home/HowItWorksSection.vue'
+import MobileAppSection from '@/components/home/MobileAppSection.vue'
 import CardsSection from '@/components/home/CardsSection.vue'
 import PinnedScenesSection from '@/components/home/PinnedScenesSection.vue'
 import FeaturesSection from '@/components/home/FeaturesSection.vue'
@@ -24,6 +25,7 @@ import CtaSection from '@/components/home/CtaSection.vue'
     <PhotoBandSection />
     <StatementSection />
     <HowItWorksSection />
+    <MobileAppSection />
     <CardsSection />
     <PinnedScenesSection />
     <FeaturesSection />
